@@ -3,11 +3,7 @@ package com.biopark.tarefas.repository;
 import com.biopark.tarefas.model.Tarefa;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class TarefaRepository {
@@ -45,5 +41,18 @@ public class TarefaRepository {
 
     public void deleteById(Long id) {
         tarefas.remove(id);
+    }
+
+    public List<Tarefa> findByComplete(){
+        return new ArrayList<>(tarefas.values().stream().filter(
+                tarefa -> tarefa.getConcluida()).toList()
+        );
+
+    }
+    public List<Tarefa> findByPending(){
+        return new ArrayList<>(tarefas.values().stream().filter(
+                tarefa -> !tarefa.getConcluida()).toList()
+        );
+
     }
 }

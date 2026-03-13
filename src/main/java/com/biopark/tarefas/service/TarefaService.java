@@ -23,6 +23,8 @@ public class TarefaService {
     public List<Tarefa> listarTodas() {
         return tarefaRepository.findAll();
     }
+    public List<Tarefa> listPending() {return tarefaRepository.findByPending();}
+    public List<Tarefa> listComplete() {return tarefaRepository.findByComplete();}
 
     public Optional<Tarefa> buscarPorId(Long id) {
         return tarefaRepository.findById(id);
